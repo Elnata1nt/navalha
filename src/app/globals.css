@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans-ui);
+  --font-mono: var(--font-mono-ui);
+  --font-heading: var(--font-sans-ui);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-good: var(--good);
+  --color-warning: var(--warning);
+  --color-critical: var(--critical);
+  --color-brand: var(--brand);
+  --color-brand-tenue: var(--brand-tenue);
+  --color-barbeiro-1: var(--barbeiro-1);
+  --color-barbeiro-2: var(--barbeiro-2);
+  --color-barbeiro-3: var(--barbeiro-3);
+  --color-barbeiro-4: var(--barbeiro-4);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ------------------------------------------------------------------ *
+ * Navalha — preto fosco, branco gelo, vinho.
+ * Uma cor de marca só. As séries dos gráficos usam a mesma rampa de
+ * vinho (validada: monotônica, hue único, ponta clara acima de 2:1 na
+ * superfície dos dois temas). Status fica reservado e discreto.
+ * ------------------------------------------------------------------ */
+
+:root {
+  --radius: 0.25rem;
+
+  --brand: #7f1d2e;
+  --brand-contraste: #fafafa;
+  --brand-tenue: color-mix(in srgb, #7f1d2e 9%, transparent);
+
+  --background: #fafafa;
+  --foreground: #16161a;
+  --card: #ffffff;
+  --card-foreground: #16161a;
+  --popover: #ffffff;
+  --popover-foreground: #16161a;
+  --primary: #7f1d2e;
+  --primary-foreground: #f6f3f3;
+  --secondary: #f1f1f0;
+  --secondary-foreground: #26262a;
+  --muted: #f1f1f0;
+  --muted-foreground: #63636a;
+  --accent: #ededeb;
+  --accent-foreground: #26262a;
+  --destructive: #a8392b;
+  --border: #e4e4e1;
+  --input: #e4e4e1;
+  --ring: #7f1d2e;
+
+  /* rampa ordinal de vinho — claro → escuro */
+  --chart-1: #6e1c2e;
+  --chart-2: #a8415c;
+  --chart-3: #d4869a;
+  --chart-4: #8c6670;
+  --chart-5: #b9b4b2;
+
+  /* identidade por barbeiro na agenda — único lugar onde a cor diferencia
+     pessoas. Conjunto validado (CVD + contraste) ancorado no vinho. */
+  --barbeiro-1: #8c2740;
+  --barbeiro-2: #2a78d6;
+  --barbeiro-3: #eb6834;
+  --barbeiro-4: #1baf7a;
+
+  /* rampa ordinal: quanto maior a grandeza, mais contraste na superfície */
+  --serie-1: #d4869a;
+  --serie-2: #a8415c;
+  --serie-3: #6e1c2e;
+
+  --good: #2f6b4f;
+  --warning: #8a6220;
+  --critical: #a8392b;
+
+  --sidebar: #f5f5f4;
+  --sidebar-foreground: #16161a;
+  --sidebar-primary: #7f1d2e;
+  --sidebar-primary-foreground: #f6f3f3;
+  --sidebar-accent: #f0e2e5;
+  --sidebar-accent-foreground: #16161a;
+  --sidebar-border: #e4e4e1;
+  --sidebar-ring: #7f1d2e;
+}
+
+.dark {
+  --brand: #b03a52;
+  --brand-contraste: #141414;
+  --brand-tenue: color-mix(in srgb, #b03a52 16%, transparent);
+
+  --background: #121212;
+  --foreground: #fafafa;
+  --card: #1b1b1b;
+  --card-foreground: #fafafa;
+  --popover: #1f1f1f;
+  --popover-foreground: #fafafa;
+  --primary: #a8334a;
+  --primary-foreground: #f8f2f3;
+  --secondary: #252525;
+  --secondary-foreground: #fafafa;
+  --muted: #242424;
+  --muted-foreground: #a3a3a3;
+  --accent: #2a2a2a;
+  --accent-foreground: #fafafa;
+  --destructive: #d4705c;
+  --border: #ffffff1a;
+  --input: #ffffff24;
+  --ring: #b03a52;
+
+  /* mesma rampa, repassada para a superfície escura */
+  --chart-1: #c06880;
+  --chart-2: #94384c;
+  --chart-3: #e6b3c0;
+  --chart-4: #8a6a72;
+  --chart-5: #6b6b68;
+
+  --barbeiro-1: #c06880;
+  --barbeiro-2: #3987e5;
+  --barbeiro-3: #d95926;
+  --barbeiro-4: #199e70;
+
+  /* a rampa inverte no escuro para "maior" seguir sendo o mais visível */
+  --serie-1: #94384c;
+  --serie-2: #c06880;
+  --serie-3: #e6b3c0;
+
+  --good: #5c9b7a;
+  --warning: #c49a4a;
+  --critical: #d4705c;
+
+  --sidebar: #171717;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #cf7489;
+  --sidebar-primary-foreground: #141414;
+  --sidebar-accent: #2b1c21;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #ffffff1a;
+  --sidebar-ring: #c25a72;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-serif-display), ui-serif, Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* trilho sutil usado nas grades de agenda */
+  .grade-agenda {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--border) 70%, transparent) 0 1px,
+      transparent 1px 60px
+    );
+  }
+}
+
+@layer base {
+  /* mais ar dentro de cada cartão */
+  [data-slot="card"] {
+    --card-spacing: --spacing(5);
+  }
+  [data-slot="card"][data-size="sm"] {
+    --card-spacing: --spacing(4);
+  }
+  /* tabela mais arejada e menos ruidosa */
+  [data-slot="table-cell"],
+  [data-slot="table-head"] {
+    padding-block: --spacing(3);
+  }
+}
